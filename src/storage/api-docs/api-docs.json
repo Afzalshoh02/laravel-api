@@ -1,0 +1,881 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Laravel Enterprise API Documentation",
+        "description": "Enterprise API documentation for Laravel application with Clean Architecture",
+        "contact": {
+            "name": "API Support",
+            "email": "admin@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Local Development Server"
+        },
+        {
+            "url": "https://api.yourdomain.com",
+            "description": "Production Server"
+        }
+    ],
+    "paths": {
+        "/api/v1/incomes": {
+            "get": {
+                "tags": [
+                    "Incomes"
+                ],
+                "summary": "Get list of incomes",
+                "description": "Returns paginated list of incomes with date filtering. Max 500 records per request.",
+                "operationId": "806627a06e6703402a919ce0bd4b5d25",
+                "parameters": [
+                    {
+                        "name": "dateFrom",
+                        "in": "query",
+                        "description": "Start date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-01"
+                        }
+                    },
+                    {
+                        "name": "dateTo",
+                        "in": "query",
+                        "description": "End date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-12-31"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of records per page (max 500)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 500,
+                            "maximum": 500,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "key",
+                        "in": "query",
+                        "description": "API Key for authentication",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "your_secret_api_key_123"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Income"
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Invalid API key"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/orders": {
+            "get": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Get list of orders",
+                "description": "Returns paginated list of orders with date filtering. Max 500 records per request.",
+                "operationId": "50ee17dafe4772d0d39a4c4bbeadbda5",
+                "parameters": [
+                    {
+                        "name": "dateFrom",
+                        "in": "query",
+                        "description": "Start date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-01"
+                        }
+                    },
+                    {
+                        "name": "dateTo",
+                        "in": "query",
+                        "description": "End date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-12-31"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of records per page (max 500)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 500,
+                            "maximum": 500,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "key",
+                        "in": "query",
+                        "description": "API Key for authentication",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "your_secret_api_key_123"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Order"
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Invalid API key"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/sales": {
+            "get": {
+                "tags": [
+                    "Sales"
+                ],
+                "summary": "Get list of sales",
+                "description": "Returns paginated list of sales with date filtering. Max 500 records per request.",
+                "operationId": "cb261d3b3b76517e33eede767adbbfcd",
+                "parameters": [
+                    {
+                        "name": "dateFrom",
+                        "in": "query",
+                        "description": "Start date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-01-01"
+                        }
+                    },
+                    {
+                        "name": "dateTo",
+                        "in": "query",
+                        "description": "End date in Y-m-d format",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-12-31"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of records per page (max 500)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 500,
+                            "maximum": 500,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "key",
+                        "in": "query",
+                        "description": "API Key for authentication",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "your_secret_api_key_123"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Sale"
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Invalid API key",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "error": {
+                                            "type": "string",
+                                            "example": "Invalid or missing API key"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "The given data was invalid."
+                                        },
+                                        "errors": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/stocks": {
+            "get": {
+                "tags": [
+                    "Stocks"
+                ],
+                "summary": "Get list of stocks for current day",
+                "description": "Returns paginated list of stocks for current day only. Max 500 records per request.",
+                "operationId": "11fb34b3753530287a33dd4d142e16ba",
+                "parameters": [
+                    {
+                        "name": "dateFrom",
+                        "in": "query",
+                        "description": "Current date in Y-m-d format (only current day data available)",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2024-10-24"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Page number for pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Number of records per page (max 500)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 500,
+                            "maximum": 500,
+                            "minimum": 1
+                        }
+                    },
+                    {
+                        "name": "key",
+                        "in": "query",
+                        "description": "API Key for authentication",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "your_secret_api_key_123"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Stock"
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/PaginationMeta"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Invalid API key"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                },
+                "security": [
+                    {
+                        "apiKey": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "PaginationMeta": {
+                "properties": {
+                    "current_page": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "from": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "last_page": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "links": {
+                        "type": "array",
+                        "items": {
+                            "type": "object"
+                        }
+                    },
+                    "path": {
+                        "type": "string",
+                        "example": "http://localhost:8000/api/v1/sales"
+                    },
+                    "per_page": {
+                        "type": "integer",
+                        "example": 500
+                    },
+                    "to": {
+                        "type": "integer",
+                        "example": 500
+                    },
+                    "total": {
+                        "type": "integer",
+                        "example": 5000
+                    }
+                },
+                "type": "object"
+            },
+            "Sale": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                    },
+                    "g_number": {
+                        "type": "string",
+                        "example": "94095954156560101778"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-01-14"
+                    },
+                    "last_change_date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-01-14"
+                    },
+                    "supplier_article": {
+                        "type": "string",
+                        "example": "815d05309b9eac0e"
+                    },
+                    "tech_size": {
+                        "type": "string",
+                        "example": "66e7dff9f98764da"
+                    },
+                    "barcode": {
+                        "type": "integer",
+                        "example": 601693786
+                    },
+                    "total_price": {
+                        "type": "string",
+                        "example": "1505.00"
+                    },
+                    "discount_percent": {
+                        "type": "string",
+                        "example": "16.00",
+                        "nullable": true
+                    },
+                    "is_supply": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "is_realization": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "promo_code_discount": {
+                        "type": "string",
+                        "example": null,
+                        "nullable": true
+                    },
+                    "warehouse_name": {
+                        "type": "string",
+                        "example": "Коледино"
+                    },
+                    "country_name": {
+                        "type": "string",
+                        "example": "Россия"
+                    },
+                    "oblast_okrug_name": {
+                        "type": "string",
+                        "example": "Центральный федеральный округ"
+                    },
+                    "region_name": {
+                        "type": "string",
+                        "example": "Москва"
+                    },
+                    "income_id": {
+                        "type": "integer",
+                        "example": 24312257
+                    },
+                    "sale_id": {
+                        "type": "string",
+                        "example": "S14937074424"
+                    },
+                    "odid": {
+                        "type": "integer",
+                        "example": null,
+                        "nullable": true
+                    },
+                    "spp": {
+                        "type": "string",
+                        "example": "8"
+                    },
+                    "for_pay": {
+                        "type": "string",
+                        "example": "514.50"
+                    },
+                    "finished_price": {
+                        "type": "string",
+                        "example": "529.00"
+                    },
+                    "price_with_disc": {
+                        "type": "string",
+                        "example": "588.00"
+                    },
+                    "nm_id": {
+                        "type": "integer",
+                        "example": 180450538
+                    },
+                    "subject": {
+                        "type": "string",
+                        "example": "442bfd3aa4779012"
+                    },
+                    "category": {
+                        "type": "string",
+                        "example": "9f463620982b6cc9"
+                    },
+                    "brand": {
+                        "type": "string",
+                        "example": "e129baf5351375dd"
+                    },
+                    "is_storno": {
+                        "type": "boolean",
+                        "example": null,
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "Order": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                    },
+                    "g_number": {
+                        "type": "string",
+                        "example": "4726550009268115343"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2025-01-19 13:21:18"
+                    },
+                    "last_change_date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-01-20"
+                    },
+                    "supplier_article": {
+                        "type": "string",
+                        "example": "782fdef3685e3038"
+                    },
+                    "tech_size": {
+                        "type": "string",
+                        "example": "66e7dff9f98764da"
+                    },
+                    "barcode": {
+                        "type": "integer",
+                        "example": 626900206
+                    },
+                    "total_price": {
+                        "type": "string",
+                        "example": "7047.70"
+                    },
+                    "discount_percent": {
+                        "type": "integer",
+                        "example": 51
+                    },
+                    "warehouse_name": {
+                        "type": "string",
+                        "example": "Краснодар"
+                    },
+                    "oblast": {
+                        "type": "string",
+                        "example": "Москва"
+                    },
+                    "income_id": {
+                        "type": "integer",
+                        "example": 23970555
+                    },
+                    "odid": {
+                        "type": "string",
+                        "example": "0"
+                    },
+                    "nm_id": {
+                        "type": "integer",
+                        "example": 390959431
+                    },
+                    "subject": {
+                        "type": "string",
+                        "example": "716cae14263ef4b7"
+                    },
+                    "category": {
+                        "type": "string",
+                        "example": "9f463620982b6cc9"
+                    },
+                    "brand": {
+                        "type": "string",
+                        "example": "a66c77274e96b48c"
+                    },
+                    "is_cancel": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "cancel_dt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": null,
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "Stock": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-10-24"
+                    },
+                    "last_change_date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-01-19"
+                    },
+                    "supplier_article": {
+                        "type": "string",
+                        "example": "c88c5018511d87a8"
+                    },
+                    "tech_size": {
+                        "type": "string",
+                        "example": "66e7dff9f98764da"
+                    },
+                    "barcode": {
+                        "type": "integer",
+                        "example": 212416691
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "example": 0
+                    },
+                    "is_supply": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "is_realization": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "quantity_full": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "warehouse_name": {
+                        "type": "string",
+                        "example": "Коледино"
+                    },
+                    "in_way_to_client": {
+                        "type": "integer",
+                        "example": 0
+                    },
+                    "in_way_from_client": {
+                        "type": "integer",
+                        "example": 3
+                    },
+                    "nm_id": {
+                        "type": "integer",
+                        "example": 126373749
+                    },
+                    "subject": {
+                        "type": "string",
+                        "example": "bac0461335ae5efa"
+                    },
+                    "category": {
+                        "type": "string",
+                        "example": "9f463620982b6cc9"
+                    },
+                    "brand": {
+                        "type": "string",
+                        "example": "c88460ca41fdbb82"
+                    },
+                    "sc_code": {
+                        "type": "integer",
+                        "example": 149490916
+                    },
+                    "price": {
+                        "type": "string",
+                        "example": "3021.00"
+                    },
+                    "discount": {
+                        "type": "string",
+                        "example": "28.00"
+                    }
+                },
+                "type": "object"
+            },
+            "Income": {
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "550e8400-e29b-41d4-a716-446655440000"
+                    },
+                    "income_id": {
+                        "type": "integer",
+                        "example": 33642875
+                    },
+                    "number": {
+                        "type": "string",
+                        "example": ""
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-10-20"
+                    },
+                    "last_change_date": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-10-20"
+                    },
+                    "supplier_article": {
+                        "type": "string",
+                        "example": "4a766237b2eaeca1"
+                    },
+                    "tech_size": {
+                        "type": "string",
+                        "example": "66e7dff9f98764da"
+                    },
+                    "barcode": {
+                        "type": "integer",
+                        "example": 121537971
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "total_price": {
+                        "type": "string",
+                        "example": "0.00"
+                    },
+                    "date_close": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2025-10-20"
+                    },
+                    "warehouse_name": {
+                        "type": "string",
+                        "example": "Екатеринбург - Перспективный 12"
+                    },
+                    "nm_id": {
+                        "type": "integer",
+                        "example": 784557217
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "apiKey": {
+                "type": "apiKey",
+                "name": "key",
+                "in": "query"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Sales",
+            "description": "Sales management endpoints"
+        },
+        {
+            "name": "Orders",
+            "description": "Orders management endpoints"
+        },
+        {
+            "name": "Stocks",
+            "description": "Stocks management endpoints"
+        },
+        {
+            "name": "Incomes",
+            "description": "Incomes management endpoints"
+        }
+    ],
+    "externalDocs": {
+        "description": "Find out more about this API",
+        "url": "https://github.com/your-repo/laravel-enterprise-api"
+    }
+}
